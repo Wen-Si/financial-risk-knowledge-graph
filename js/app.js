@@ -20,7 +20,9 @@
     risk:    { color: '#ff5470', glow: 'rgba(255,84,112,0.6)',  label: '金融风险' },
     product: { color: '#2dd4ff', glow: 'rgba(45,212,255,0.6)',  label: '金融产品' },
     market:  { color: '#f5c451', glow: 'rgba(245,196,81,0.6)',  label: '金融市场' },
-    tool:    { color: '#5eead4', glow: 'rgba(94,234,212,0.6)',  label: '管理工具' }
+    tool:    { color: '#5eead4', glow: 'rgba(94,234,212,0.6)',  label: '管理工具' },
+    model:   { color: '#c084fc', glow: 'rgba(192,132,252,0.6)', label: '风险建模' },
+    ai:      { color: '#f97316', glow: 'rgba(249,115,22,0.6)',  label: 'AI金融科技' }
   };
 
   /* ============================================================
@@ -31,7 +33,7 @@
   let allEdges = [];
   let nodesView = null;
   let edgesView = null;
-  let activeGroups = { risk: true, product: true, market: true, tool: true };
+  let activeGroups = { risk: true, product: true, market: true, tool: true, model: true, ai: true };
   let physicsEnabled = true;
 
   function initGraph() {

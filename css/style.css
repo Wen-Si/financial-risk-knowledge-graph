@@ -25,6 +25,10 @@
   --market-glow: rgba(245, 196, 81, 0.55);
   --tool: #5eead4;
   --tool-glow: rgba(94, 234, 212, 0.55);
+  --model: #c084fc;
+  --model-glow: rgba(192, 132, 252, 0.55);
+  --ai: #f97316;
+  --ai-glow: rgba(249, 115, 22, 0.55);
 
   --font-display: 'Noto Serif SC', 'Songti SC', serif;
   --font-body: 'Noto Sans SC', system-ui, sans-serif;
@@ -237,11 +241,15 @@ body::after {
 .filter-chip[data-group='product'] .dot { background: var(--product); box-shadow: 0 0 8px var(--product-glow); }
 .filter-chip[data-group='market'] .dot { background: var(--market); box-shadow: 0 0 8px var(--market-glow); }
 .filter-chip[data-group='tool'] .dot { background: var(--tool); box-shadow: 0 0 8px var(--tool-glow); }
+.filter-chip[data-group='model'] .dot { background: var(--model); box-shadow: 0 0 8px var(--model-glow); }
+.filter-chip[data-group='ai'] .dot { background: var(--ai); box-shadow: 0 0 8px var(--ai-glow); }
 
 .filter-chip[data-group='risk'].active { border-color: var(--risk); box-shadow: 0 0 0 1px var(--risk), 0 0 14px var(--risk-glow); }
 .filter-chip[data-group='product'].active { border-color: var(--product); box-shadow: 0 0 0 1px var(--product), 0 0 14px var(--product-glow); }
 .filter-chip[data-group='market'].active { border-color: var(--market); box-shadow: 0 0 0 1px var(--market), 0 0 14px var(--market-glow); }
 .filter-chip[data-group='tool'].active { border-color: var(--tool); box-shadow: 0 0 0 1px var(--tool), 0 0 14px var(--tool-glow); }
+.filter-chip[data-group='model'].active { border-color: var(--model); box-shadow: 0 0 0 1px var(--model), 0 0 14px var(--model-glow); }
+.filter-chip[data-group='ai'].active { border-color: var(--ai); box-shadow: 0 0 0 1px var(--ai), 0 0 14px var(--ai-glow); }
 
 .graph-actions {
   display: flex;
@@ -352,6 +360,8 @@ body::after {
 .detail-tag[data-group='product'] { color: var(--product); background: rgba(45, 212, 255, 0.12); }
 .detail-tag[data-group='market'] { color: var(--market); background: rgba(245, 196, 81, 0.12); }
 .detail-tag[data-group='tool'] { color: var(--tool); background: rgba(94, 234, 212, 0.12); }
+.detail-tag[data-group='model'] { color: var(--model); background: rgba(192, 132, 252, 0.12); }
+.detail-tag[data-group='ai'] { color: var(--ai); background: rgba(249, 115, 22, 0.12); }
 
 .detail-close {
   background: none;
