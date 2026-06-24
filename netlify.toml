@@ -1,0 +1,67 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# 完整的安全响应头配置
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # 点击劫持防护
+    X-Frame-Options = "DENY"
+    # CSP配置说明:
+    # - script-src: 'unsafe-eval' 是vis-network@9.1.9物理引擎计算所必需的
+    # - style-src: 'unsafe-inline' 是必需的（大量内联样式）
+    # - connect-src: 仅允许'self'，所有API请求必须通过Netlify Function代理
+    # - 注意: 已从script-src移除'unsafe-inline'（HTML中无内联脚本）
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+    # MIME类型嗅探防护
+    X-Content-Type-Options = "nosniff"
+    # 引用来源策略
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # 权限策略 - 禁用不必要的API
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), midi=(), notifications=(), push=(), bluetooth=(), display-capture=()"
+    # HSTS - 强制HTTPS (2年)
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # 跨源隔离策略
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    # 禁止跨域策略文件
+    X-Permitted-Cross-Domain-Policies = "none"
+    # XSS防护 (旧版浏览器)
+    X-XSS-Protection = "1; mode=block"
+
+# Netlify Function 响应头 - 补齐完整安全头
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
+    Access-Control-Max-Age = "86400"
+    Cache-Control = "no-cache, no-store"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-Permitted-Cross-Domain-Policies = "none"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=()"
+
+# 静态资源缓存
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    X-Content-Type-Options = "nosniff"
+
+# SPA 回退路由
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
